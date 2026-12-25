@@ -4,7 +4,7 @@ Inventory follows the Learning Guide parts list (September 2026) unless noted. C
 
 | Part | Learning Guide | Product page | Used here |
 |---|---|---|---|
-| Expansion crossover | 1 | 2 | 1, the safe number |
+| Expansion crossover | 1 | 2 | 1. Tim counted it, Dec 25 2026 |
 | Expansion wire blocks | 12 | 6 | 12. The parts photo also looks like 12 |
 | Expansion 1x2 LEDs | 2 White | Red + Green | 2, color unknown |
 | Expansion 1x3 LEDs | 2 Blue | 2 White | 2, color unknown |

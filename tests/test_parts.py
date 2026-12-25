@@ -31,6 +31,8 @@ class T(unittest.TestCase):
         self.assertTrue(check(("speaker", 1))[0])
         self.assertTrue(check()[0])
     def test_disputed_part_warns(self):
-        self.assertTrue(check(("crossover", 1))[1])
+        self.assertTrue(check(("led-1x2", 1))[1])
+        self.assertFalse(check(("crossover", 1))[1])
+        self.assertTrue(check(("crossover", 2))[0])
 
 if __name__ == "__main__": unittest.main()

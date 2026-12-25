@@ -41,7 +41,7 @@ capacitor-1x3-10uf,expansion,1,BC1158,Capacitor 10uF,1x3,storage,no,Match + if o
 capacitor-1x3-100uf,expansion,1,BC1161,Capacitor 100uF,1x3,storage,no,Match + if one is printed on it
 transistor-npn,expansion,2,BC1099,Transistor NPN,2x4,control,yes,Backwards plus charging battery can burn it out
 transistor-pnp,expansion,2,BC1100,Transistor PNP,2x4,control,yes,Backwards plus charging battery can burn it out
-crossover,expansion,1,BC1026,Cross Over Connector,2x4,conductor,no,COUNT DISPUTED: guide says 1. Product page says 2. Swaps polarity
+crossover,expansion,1,BC1026,Cross Over Connector,2x4,conductor,no,Swaps polarity. Count of 1 confirmed by Tim
 stud-to-wire,expansion,4,BC1025,Stud To Wire,1x2,conductor,no,Joins studs to jumper wires
 jumper-wires,expansion,1,BC1122,Dupont Jumper Wire Set,,conductor,no,One set. Number of wires not published
 switch,expansion,1,BC1013,Slide Switch,1x4,control,no,
