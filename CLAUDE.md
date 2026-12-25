@@ -2,6 +2,15 @@
 
 Goal: turn "create a plan to build X" into a plan that works with the parts we own. Use the `plan-build` skill for that.
 
+## Kits we own
+
+Confirmed by Tim, Dec 25 2026:
+
+- **Intro to Circuits Kit** (BC1001), 1
+- **Expansion Kit** (BC2001), 1
+
+Those two are all we have to build with. We don't own the theme kits (Walking Ant, Fire Truck, Patrol Car, Mighty Machines) or SparkPack: Power. Use their booklets for ideas only, never for parts. Don't assume we have extra LEGO unless it's in `inventory/extras.csv`.
+
 ## Where to look
 
 - `inventory/kits.csv`: which kits we own. `inventory/electronics.csv` and `bricks.csv`: what is in them. `extras.csv`: other bricks, and lost parts as negative numbers.

@@ -8,6 +8,8 @@ Open this folder in Claude Code and say:
 
 You get a plan in `builds/motorcycle/` that only uses parts we have.
 
+**Kits we own:** Intro to Circuits Kit and Expansion Kit, one of each.
+
 ## What's here
 
 - **inventory/**: every block, brick, gear and wheel, with counts
