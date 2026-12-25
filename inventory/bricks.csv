@@ -1,0 +1,75 @@
+part_id,kit,qty,category,name,color,notes
+slope-2x2-black,intro,1,slope,Slope 2x2,black,
+arch-1x6-black,intro,2,arch,Arch 1x6,black,
+curved-slope-2x6-black,intro,1,slope,Curved slope 2x6,black,
+axle-connector-gray,intro,1,connector,Axle connector,gray,Joins two axles end to end. Also the motor shaft coupler
+technic-brick-1x4-gray,intro,1,technic brick,Technic brick 1x4,gray,3 holes
+plate-2x6-gray,intro,1,plate,Plate 2x6,gray,
+technic-brick-1x8-gray,intro,2,technic brick,Technic brick 1x8,gray,7 holes
+plate-6x12-gray,intro,1,plate,Plate 6x12,gray,Biggest base in either kit
+tile-2x4-red,intro,1,tile,Tile 2x4,red,
+brick-2x4-red,intro,2,brick,Brick 2x4,red,
+pulley-wheel-orange,intro,4,wheel,Pulley wheel with groove,orange,Takes an axle. Groove fits a belt or the thin tire
+axle-pin-blue,intro,4,pin,Axle pin with friction,blue,Axle on one end and pin on the other
+technic-plate-2x4-blue,intro,1,technic plate,Technic plate 2x4 with holes,blue,
+fan-blade-gray,intro,1,special,Fan blade / propeller,gray,
+pin-friction-black,expansion,2,pin,Pin with friction,black,
+hinge-base-1x2-black,expansion,2,hinge,Hinge brick base 1x2,black,Pairs with hinge top
+hinge-top-1x2-black,expansion,2,hinge,Hinge plate top 1x2,black,
+cross-connector-black,expansion,2,connector,Perpendicular axle and pin connector,black,
+brick-1x3-black,expansion,2,brick,Brick 1x3,black,
+axle-4-black,expansion,2,axle,Axle 4,black,
+thin-tire-black,expansion,2,wheel,Thin tire for pulley wheel,black,
+axle-6-black,expansion,3,axle,Axle 6,black,
+axle-8-black,expansion,1,axle,Axle 8,black,
+large-tire-black,expansion,2,wheel,Large tire,black,Fits wheel-rim-gray
+axle-12-black,expansion,1,axle,Axle 12,black,
+bushing-gray,expansion,1,bushing,Full bushing,dark gray,
+stud-pin-gray,expansion,4,pin,Pin with stud,dark gray,
+brick-1x1-gray,expansion,4,brick,Brick 1x1,dark gray,
+technic-brick-1x10-gray,expansion,2,technic brick,Technic brick 1x10,dark gray,9 holes
+worm-gear-gray,expansion,2,gear,Worm gear,gray,One way drive. Fits the gearbox housing
+wheel-rim-gray,expansion,2,wheel,Large wheel rim,gray,
+gear-8-gray,expansion,1,gear,Gear 8 tooth,gray,Tooth count read from drawing
+pin-smooth-gray,expansion,6,pin,Pin without friction,light gray,
+axle-3-gray,expansion,2,axle,Axle 3,light gray,
+universal-joint-gray,expansion,2,connector,Universal joint,light gray,
+gear-24-gray,expansion,2,gear,Gear 24 tooth,light gray,Tooth count read from drawing
+gear-40-gray,expansion,1,gear,Gear 40 tooth,light gray,Tooth count read from drawing
+gear-rack-1x4-white,expansion,2,gear,Gear rack 1x4,white,
+axle-2-red,expansion,2,axle,Axle 2 notched,red,
+slope-inv-2x1-red,expansion,4,slope,Inverted slope 2x1,red,
+slope-2x1-red,expansion,16,slope,Slope 2x1,red,
+technic-brick-1x2-red,expansion,16,technic brick,Technic brick 1x2,red,1 hole
+tile-2x2-red,expansion,1,tile,Tile 2x2,red,
+liftarm-3-red,expansion,1,liftarm,Liftarm 3,red,
+brick-2x4-red,expansion,4,brick,Brick 2x4,red,
+plate-1x6-red,expansion,2,plate,Plate 1x6,red,
+technic-brick-1x6-red,expansion,2,technic brick,Technic brick 1x6,red,5 holes
+technic-plate-2x8-red,expansion,8,technic plate,Technic plate 2x8 with holes,red,
+liftarm-9-red,expansion,1,liftarm,Liftarm 9,red,
+pulley-wheel-orange,expansion,8,wheel,Pulley wheel with groove,orange,
+bevel-gear-tan,expansion,2,gear,Bevel gear,tan,Tooth count not confirmed. Turns drive 90 degrees
+axle-pin-smooth-tan,expansion,7,pin,Axle pin without friction,tan,
+half-bushing-yellow,expansion,16,bushing,Half bushing,yellow,Grooved. Works as a small belt pulley
+angle-connector-1-yellow,expansion,4,connector,Angle connector #1,yellow,
+round-brick-2x2-yellow,expansion,2,brick,Round brick 2x2,yellow,
+belt-yellow,expansion,8,belt,Rubber belt,yellow,All drawn as one size. Sizes not confirmed
+curved-slope-1x6-yellow,expansion,4,slope,Curved slope 1x6,yellow,
+plate-2x6-yellow,expansion,4,plate,Plate 2x6,yellow,
+plate-1x8-yellow,expansion,9,plate,Plate 1x8,yellow,
+technic-brick-1x8-yellow,expansion,2,technic brick,Technic brick 1x8,yellow,7 holes
+technic-brick-1x12-yellow,expansion,4,technic brick,Technic brick 1x12,yellow,11 holes
+axle-connector-green,expansion,2,connector,Axle connector,green,
+plate-1x3-green,expansion,4,plate,Plate 1x3,green,
+tile-1x4-green,expansion,4,tile,Tile 1x4,green,
+technic-brick-1x4-green,expansion,16,technic brick,Technic brick 1x4,green,3 holes
+long-pin-blue,expansion,2,pin,Long pin,blue,
+slope-inv-3x1-blue,expansion,2,slope,Inverted slope 3x1,blue,
+slope-3x1-blue,expansion,3,slope,Slope 3x1,blue,
+plate-1x4-blue,expansion,8,plate,Plate 1x4,blue,
+liftarm-l-2x4-blue,expansion,1,liftarm,L liftarm 2x4,blue,
+technic-plate-2x4-blue,expansion,7,technic plate,Technic plate 2x4 with holes,blue,
+technic-brick-1x16-blue,expansion,4,technic brick,Technic brick 1x16,blue,15 holes
+panel-1x2x2-clear,expansion,12,panel,Panel 1x2x2,clear,Windows and windshields
+gearbox-housing-clear,expansion,1,gear,Worm gearbox housing,clear,Holds a worm gear and a 24 tooth gear

@@ -1,0 +1,8 @@
+kit,sku,name,qty_owned,status
+intro,BC1001,Intro to Circuits Kit,1,assumed
+expansion,BC2001,Expansion Kit,1,assumed
+ant,BC1501,6-Legged Walking Ant,0,not confirmed
+fire-truck,BC1502,Fully Functional Fire Truck,0,not confirmed
+patrol-car,BC1503,Patrol Car,0,not confirmed
+mighty-machines,BC1504,3-in-1 Mighty Machines,0,not confirmed
+sparkpack-power,BC1401,SparkPack: Power,0,not confirmed

@@ -1,0 +1,62 @@
+part_id,kit,qty,part_no,name,footprint,role,polarized,notes
+battery,intro,1,BC1002,Battery Block 3.7V LiPo,4x8,power,yes,Portable. Gold studs at two corners of one 4-stud end
+motor-r300,intro,1,BC1003,High Speed Motor R300,,load,no,Fast and low torque. Vertical shaft. Fans and spinners
+led-red-blue,intro,1,BC1005,LED Red + Blue,1x4,load,either way,Color depends on direction of current
+led-warm-white,intro,1,BC1006,LED Warm White,1x4,load,yes,
+led-green,intro,1,BC1007,LED Green,1x4,load,yes,White light in green plastic
+led-rainbow,intro,1,BC1008,LED Rainbow,1x4,load,yes,Color cycles by itself
+speaker,intro,1,BC1011,Speaker Block,4x4,load,no,Silent without the Siren IC
+siren-ic,intro,1,BC1012,Siren Sound IC,2x4,signal,yes,+ and - in on one end. SPKR and - out on the other
+switch,intro,1,BC1013,Slide Switch,1x4,control,no,
+button,intro,1,BC1014,Push Button,1x4,control,no,Momentary
+potentiometer,intro,1,BC1017,Potentiometer,2x4,control,yes,Match + and -. Load goes on OUT/WIPER. Small useful range
+photoresistor,intro,1,BC1018,Photoresistor,1x4,control,no,More light means more current
+wire-1x4-red,intro,2,BC1019,Wire 1x4 Red,1x4,conductor,no,
+wire-1x4-black,intro,2,BC1020,Wire 1x4 Black,1x4,conductor,no,
+wire-1x3-red,intro,1,BC1021,Wire 1x3 Red,1x3,conductor,no,
+wire-1x3-black,intro,1,BC1022,Wire 1x3 Black,1x3,conductor,no,
+wire-1x2-red,intro,1,BC1023,Wire 1x2 Red,1x2,conductor,no,
+wire-1x2-black,intro,1,BC1024,Wire 1x2 Black,1x2,conductor,no,
+usb-power,expansion,1,BC1121,USB-C Power Block 5V,2x4,power,yes,Tethered. Stores no charge
+motor-n20,expansion,2,BC1004,High Torque Gearbox Motor N20,2x4,load,no,Slow and strong. Horizontal axle out one end. Accepts jumper wires
+led-1x2,expansion,2,BC1009,LED 1x2,1x2,load,yes,COLOR DISPUTED: guide says White. Product page says Red + Green
+led-1x3,expansion,2,BC1010,LED 1x3,1x3,load,yes,COLOR DISPUTED: guide says Blue. Product page says White
+remote-block,expansion,1,BC1015,IR Remote Switch Block,2x4,control,yes,Power and ground in one side. Toggles on and off only
+remote,expansion,1,BC1016,Remote Control,,control,,Any button toggles. Runs on a coin cell
+resistor-1x4-1k,expansion,1,BC1091,Resistor 1K,1x4,control,no,
+resistor-1x4-10k,expansion,1,BC1092,Resistor 10K,1x4,control,no,
+resistor-1x4-47k,expansion,1,BC1093,Resistor 47K,1x4,control,no,
+resistor-1x4-100k,expansion,1,BC1094,Resistor 100K,1x4,control,no,
+resistor-1x3-1k,expansion,1,BC1140,Resistor 1K,1x3,control,no,
+resistor-1x3-10k,expansion,1,BC1143,Resistor 10K,1x3,control,no,
+resistor-1x3-47k,expansion,1,BC1146,Resistor 47K,1x3,control,no,
+resistor-1x3-100k,expansion,1,BC1149,Resistor 100K,1x3,control,no,
+capacitor-1x4-100nf,expansion,1,BC1095,Capacitor 100nF,1x4,storage,no,Match + if one is printed on it
+capacitor-1x4-1uf,expansion,1,BC1096,Capacitor 1uF,1x4,storage,no,Match + if one is printed on it
+capacitor-1x4-10uf,expansion,1,BC1097,Capacitor 10uF,1x4,storage,no,Match + if one is printed on it
+capacitor-1x4-100uf,expansion,1,BC1098,Capacitor 100uF,1x4,storage,no,Match + if one is printed on it
+capacitor-1x3-100nf,expansion,1,BC1152,Capacitor 100nF,1x3,storage,no,Match + if one is printed on it
+capacitor-1x3-1uf,expansion,1,BC1155,Capacitor 1uF,1x3,storage,no,Match + if one is printed on it
+capacitor-1x3-10uf,expansion,1,BC1158,Capacitor 10uF,1x3,storage,no,Match + if one is printed on it
+capacitor-1x3-100uf,expansion,1,BC1161,Capacitor 100uF,1x3,storage,no,Match + if one is printed on it
+transistor-npn,expansion,2,BC1099,Transistor NPN,2x4,control,yes,Backwards plus charging battery can burn it out
+transistor-pnp,expansion,2,BC1100,Transistor PNP,2x4,control,yes,Backwards plus charging battery can burn it out
+crossover,expansion,1,BC1026,Cross Over Connector,2x4,conductor,no,COUNT DISPUTED: guide says 1. Product page says 2. Swaps polarity
+stud-to-wire,expansion,4,BC1025,Stud To Wire,1x2,conductor,no,Joins studs to jumper wires
+jumper-wires,expansion,1,BC1122,Dupont Jumper Wire Set,,conductor,no,One set. Number of wires not published
+switch,expansion,1,BC1013,Slide Switch,1x4,control,no,
+button,expansion,1,BC1014,Push Button,1x4,control,no,Momentary
+photoresistor,expansion,1,BC1018,Photoresistor,1x4,control,no,
+wire-1x4-red,expansion,2,BC1019,Wire 1x4 Red,1x4,conductor,no,Product page says 6 wires total. Guide and photo say 12
+wire-1x4-black,expansion,2,BC1020,Wire 1x4 Black,1x4,conductor,no,
+wire-1x3-red,expansion,2,BC1021,Wire 1x3 Red,1x3,conductor,no,
+wire-1x3-black,expansion,2,BC1022,Wire 1x3 Black,1x3,conductor,no,
+wire-1x2-red,expansion,2,BC1023,Wire 1x2 Red,1x2,conductor,no,
+wire-1x2-black,expansion,2,BC1024,Wire 1x2 Black,1x2,conductor,no,
+motor-n20,ant,1,BC1004,High Torque Gearbox Motor N20,2x4,load,no,
+wire-1x2-red,ant,1,BC1023,Wire 1x2 Red,1x2,conductor,no,
+motor-n20,patrol-car,1,BC1004,High Torque Gearbox Motor N20,2x4,load,no,
+wire-1x2-red,patrol-car,1,BC1023,Wire 1x2 Red,1x2,conductor,no,
+crossover,patrol-car,1,BC1026,Cross Over Connector,2x4,conductor,no,
+battery,sparkpack-power,1,BC1002,Battery Block 3.7V LiPo,4x8,power,yes,Never stack two in one circuit
+usb-power,sparkpack-power,1,BC1121,USB-C Power Block 5V,2x4,power,yes,
