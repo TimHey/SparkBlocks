@@ -65,3 +65,14 @@ The theme builds are good for ideas even if we don't own the bricks.
 - The battery is the heaviest part **(general)**. Keep it low and centered.
 - Two wheeled things fall over. Plan a stand, a sidecar or small outriggers.
 - Keep hair, fingers and jumper wires away from gears.
+
+## Read from the booklet drawings
+
+Useful for new designs. Not measured on real parts.
+
+- **N20 motor:** 2x4 studs and 2 bricks tall. Two gold studs side by side at the end away from the shaft. Two jumper wire holes on one long side.
+- **Ready made motor stack:** Parade Float steps 4 to 7 (BC2001, PDF pages 3 to 5) put battery, switch and motor in a 3x4 stud area. Mirror it to swap the shaft side.
+- **Belt reach:** the conveyor stretches one belt between axles 14 studs apart (BC2001, PDF pages 32 to 34).
+- **Reverse a belt drive:** cross the belt into a figure 8.
+- **Large tire:** roughly 5.3 to 6.2 studs across.
+- **Stud to wire block:** one gold stud at one end, wire hole at the other.
