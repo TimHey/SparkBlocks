@@ -1,6 +1,6 @@
 # Booklet tools
 
-These scripts check a build on the computer and turn it into a picture booklet (PDF). They made the four booklets in `builds/`.
+These scripts check a build on the computer and turn it into a picture booklet (PDF). They made the five booklets in `builds/`.
 The `make-booklet` skill in `.claude/skills/` explains the whole process. This page explains the files.
 
 ## Set up once
@@ -15,14 +15,14 @@ Fonts come from the computer (Arial on Windows and Mac, Liberation or DejaVu on 
 
 ## The files
 
-| | Spark Racer | Quiz Buzzers | Traffic Light | Steerable Rover |
-|---|---|---|---|---|
-| Parts and positions | `car.py` | `quiz.py` | `traffic.py` | `rover.py` |
-| Checker | `check.py` | `qcheck.py` | `tcheck.py` | `rcheck.py` |
-| Step pictures | `shots.py` | `qshots.py` | `tshots.py` | `rshots.py` |
-| Booklet | `book.py` | `qbook.py` | `tbook.py` | `rbook.py` |
+| | Spark Racer | Quiz Buzzers | Traffic Light | Steerable Rover | Police Car |
+|---|---|---|---|---|---|
+| Parts and positions | `car.py` | `quiz.py` | `traffic.py` | `rover.py` | `police.py` |
+| Checker | `check.py` | `qcheck.py` | `tcheck.py` | `rcheck.py` | `pcheck.py` |
+| Step pictures | `shots.py` | `qshots.py` | `tshots.py` | `rshots.py` | `pshots.py` |
+| Booklet | `book.py` | `qbook.py` | `tbook.py` | `rbook.py` | `pbook.py` |
 
-- `render.py` draws the blocks. It knows every part these four builds use. A new kind of part needs a new drawing there.
+- `render.py` draws the blocks. It knows every part these five builds use. A new kind of part needs a new drawing there.
 - `book.py` also holds the shared page layout. The other booklets load the top half of it, up to the line `# ---- words for each step`. Don't rename that line.
 - `export_parts.py` writes `parts.csv` from the build data.
 - `finish.py` shrinks the PDF and makes a contact sheet to proofread.
