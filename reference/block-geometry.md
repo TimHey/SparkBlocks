@@ -1,0 +1,51 @@
+# Block geometry and gold studs
+
+Details needed to design a build stud by stud. This adds to `circuits.md` and `mechanics.md`.
+Read from the official drawings unless marked **(inferred)**. Nothing here was measured on real blocks. Fix anything that turns out wrong.
+
+## Sizes (general brick geometry)
+
+- 1 stud = 8 mm. 1 plate = 3.2 mm tall. 1 brick = 3 plates = 9.6 mm tall.
+- The hole in a technic brick is centered 5.8 mm above the bottom of the brick.
+- Studs stick up about 1.7 mm.
+
+## Where the gold studs are
+
+Getting this wrong is the easiest way to design a build that can't work.
+
+| Block | Gold studs |
+|---|---|
+| Battery, 4x8 | **Only 2.** Both are at the short end **away from** the USB-C port: one corner is +, the other is –. Nothing at the port end is live, even though + and – are printed there too |
+| USB-C power, 2x4 | 4 corners. One short end is –, the other is +. The port is in the middle of a long side, so keep that side open |
+| Wires, buttons, slide switches, 1x3 and 1x4 lights | The 2 end studs. Studs in the middle are plain |
+| Motor N20, 2x4 | 2, side by side, at the end away from the shaft |
+| Crossover, 2x4 | 4 corners. + and – trade sides from one end to the other |
+| Remote block, 2x4 | 4 corners. Power goes in at one end and out at the other |
+| Stud to wire, 1x2 | 1, at one end. The wire hole is in the other end |
+
+- Gold studs also connect through the bottom of the block. A wire block under the battery's gold corner works (the Night Light does this).
+- One figure in the Expansion Learning Guide (Fig 15) seems to show blocks powered from the port end of the battery. All the other drawings disagree with it, so it's probably a mistake in the picture.
+- The port end has 2 small holes for jumper wires, one on each side of the port.
+
+**Proof for the battery:** Expansion Assembly Guide PDF pages 21, 22, 36 and 52, Intro Learning Guide page 5 Fig 1, Expansion Learning Guide page 16 Fig 16.
+
+### Getting power to both ends of a build
+
+Since all the power starts at one end, carry it along with a row of wire blocks. Two wire blocks side by side don't connect. Join them with a third wire on top that covers one gold end of each. Quiz Buzzers shows this in steps 4 to 6.
+
+## Motors, wheels and wires
+
+- **N20 motor:** 2 bricks tall. Shaft center is 9.6 mm above the bottom. The shaft sticks out about 13 mm.
+- The N20's 2 jumper holes are half way along one long side. The guides don't say which hole goes to which gold stud. Plan a test step, and let the builder swap the plugs.
+- Which way the N20 turns for + and – is **(inferred)** from the Parade Float. Plan a test step for this too.
+- **Orange pulley wheel:** about 24 mm across. With the thin tire, about 30 mm **(inferred)**.
+- **Jumper wires:** the Conveyor uses 4 at once, so the set has at least 4. Lengths aren't given.
+
+## Small things
+
+- The red + blue light works either way around. The guides don't say which way gives red.
+- Lights have a 100 ohm resistor built in, so they don't need one from the kit.
+- The battery can fall asleep. Switch the circuit off and on to wake it.
+- The kits also come with USB-C cables, which aren't in the inventory CSVs: BC1027 (20 cm, Intro) and BC1123 (Expansion).
+- For the USB-C block, use a normal 5 V, 1 A supply. An adult should plug it in and unplug it.
+- The remote has a coin cell. It is very dangerous if swallowed, so keep the cover closed tight.
