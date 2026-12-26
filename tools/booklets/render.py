@@ -69,14 +69,17 @@ def side_text(s,p,t,h=4.2,fg="#FFFFFF",faces="LRFB",dz=0):
     if "F" in faces: s.text(t,(x0,yc,zc),RYn,UP,h,fg,(y1-y0)*.86)
     if "B" in faces: s.text(t,(x1,yc,zc),RY,UP,h,fg,(y1-y0)*.86)
 
-def band_path():
-    cs=[(8,5.8,11.0),(56,5.8,11.0),(72,19.2,2.9)]; pts=[]; prev=None
+def band_path(cs=None):
+    cs=cs or [(8,5.8,11.0),(56,5.8,11.0),(72,19.2,2.9)]; pts=[]; prev=None
     for i in range(240):
         a=2*math.pi*i/240; k=max(cs,key=lambda c:c[0]*math.cos(a)+c[1]*math.sin(a)+c[2])
         pts.append((k[0]+k[2]*math.cos(a),k[1]+k[2]*math.sin(a),math.cos(a),math.sin(a)))
     return pts
 
 def add(s,p):
+    if p.get("rot"):                                   # draw it, then turn it half way round its middle
+        t=Scene(); t.fid=s.fid; t.cur=s.cur; add(t,{**p,"rot":False}); C=np.array([(2*p["x"]+p["dx"])*S,(2*p["y"]+p["dy"])*S,0.]); F=np.array([-1.,-1,1])
+        s.tris+=[(C+F*a,C+F*b,C+F*c_,col,n*F,f,cu,tx,uv,bi) for a,b,c_,col,n,f,cu,tx,uv,bi in t.tris]; s.fid=t.fid; return
     k=p["kind"]; c=p["color"]; x,y,z,dx,dy,dz=(p[q] for q in ("x","y","z","dx","dy","dz"))
     X0,Y0,Z0,X1,Y1,Z1=x*S,y*S,z*P,(x+dx)*S,(y+dy)*S,(z+dz)*P
     e=(x+dx-1,y+dy-1)
@@ -132,6 +135,25 @@ def add(s,p):
         for yy in (Y0+4,Y1-4): s.text("+",(X1,yy,zc),RY,UP,4,"#222222"); s.text("\u2013",(X0,yy,zc),RYn,UP,1.2,"#222222")
         s.text("+",(X1-4,Y1,zc),RXn,UP,4,"#222222"); s.text("\u2013",(X0+4,Y1,zc),RXn,UP,1.2,"#222222"); s.text("+",(X1-4,Y0,zc),RX,UP,4,"#222222"); s.text("\u2013",(X0+4,Y0,zc),RX,UP,1.2,"#222222")
         s.face([(X0+11,Y1+.12,zc-1.6),(X0+11,Y1+.12,zc+1.6),(X0+21,Y1+.12,zc+1.6),(X0+21,Y1+.12,zc-1.6)],"#33342F",(0,1,0))
+    elif k=="apin":                                    # half pin in the beam, half axle for the wheel
+        sg=p["side"]; xc=x*S; zc=z*P+5.8; a,b=sorted((y*S,y*S-sg*8)); s.cyl((xc,a,zc),'y',b-a,2.3,c); a,b=sorted((y*S,y*S+sg*8)); s.box(xc-2.3,a,zc-.9,xc+2.3,b,zc+.9,c); s.box(xc-.9,a,zc-2.3,xc+.9,b,zc+2.3,c)
+    elif k=="axlex":
+        zc=z*P+5.8; yc=y*S; s.box(X0,yc-2.3,zc-.9,X1,yc+2.3,zc+.9,c); s.box(X0,yc-.9,zc-2.3,X1,yc+.9,zc+2.3,c)
+    elif k=="bushx":
+        zc=z*P+5.8; s.cyl((x*S,y*S,zc),'x',1.2,3.7,c); s.cyl((x*S+1.2,y*S,zc),'x',1.2,2.8,c,caps=False); s.cyl((x*S+2.4,y*S,zc),'x',1.2,3.7,c)
+    elif k=="cable2":                                  # smooth wire through the points in path, with an 11 mm plug at each end
+        W=[np.array(q,float) for q in p["path"]]; ends=[]
+        for e,n in ((W[0],W[1]),(W[-1],W[-2])):
+            d=np.array([1. if n[0]>e[0] else -1.,0,0]); ends.append(e+d*11); s.box(*(np.minimum(e,e+d*11)-[0,1.4,1.4]),*(np.maximum(e,e+d*11)+[0,1.4,1.4]),"#202226")
+        Q=[W[0],ends[0]]+W[1:-1]+[ends[1],W[-1]]; pts=[]
+        for q0,q1,q2,q3 in zip(Q,Q[1:],Q[2:],Q[3:]):
+            for t in np.linspace(0,1,10,endpoint=False): pts.append(.5*(2*q1+(q2-q0)*t+(2*q0-5*q1+4*q2-q3)*t*t+(3*q1-q0-3*q2+q3)*t**3))
+        pts.append(ends[1]); rings=[]
+        for i,q in enumerate(pts):
+            T=pts[min(i+1,len(pts)-1)]-pts[max(i-1,0)]; T/=np.linalg.norm(T); U=np.cross(T,(0,1.,0)) if abs(T[2])>.95 else np.cross(T,(0,0,1.)); U/=np.linalg.norm(U); V=np.cross(U,T); rings.append([(q+1.25*(math.cos(a)*U+math.sin(a)*V),math.cos(a)*U+math.sin(a)*V) for a in np.linspace(0,2*math.pi,10,endpoint=False)])
+        s.fid+=1
+        for r0,r1 in zip(rings,rings[1:]):
+            for j in range(10): (a,n),(b,m)=r0[j],r0[(j+1)%10]; s.face([a,b,r1[(j+1)%10][0],r1[j][0]],c,n+m,newid=False)
     elif k=="cable":
         A,B=np.array(p["a"],float),np.array(p["b"],float); L=np.linalg.norm(B-A); d=np.array([1.,0,0]); up=np.array([0,0,float(p["up"])])
         for e,sg in ((A,1),(B,-1)): s.box(*(np.minimum(e,e+sg*d*11)-[0,1.4,1.4]),*(np.maximum(e,e+sg*d*11)+[0,1.4,1.4]),"#202226")
@@ -281,7 +303,7 @@ def add(s,p):
         for i in (0,1): s.cyl(((x+i+.5)*S,(Y0+Y1)/2,Z1),'z',1.7,2.45,c,seg=16)
     elif k=="band":
         if p.get("icon"): pts=[(16*math.cos(2*math.pi*i/120),16*math.sin(2*math.pi*i/120)+16,math.cos(2*math.pi*i/120),math.sin(2*math.pi*i/120)) for i in range(120)]
-        else: pts=band_path()
+        else: pts=band_path(p.get("cs"))
         y0,y1=y*S+3.0,y*S+5.0; t=1.7; s.fid+=1; base=s.fid; s.fid+=2
         n=len(pts)
         for i in range(n):
