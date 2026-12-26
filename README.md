@@ -12,7 +12,7 @@ To get picture instructions too, say:
 
 > make a booklet for the motorcycle
 
-Four builds already have one: [Spark Racer](builds/spark-racer/booklet.pdf), [Quiz Buzzers](builds/quiz-buzzers/booklet.pdf), [Traffic Light](builds/traffic-light/booklet.pdf) and [Steerable Rover](builds/steerable-rover/booklet.pdf). They were checked by computer, but nobody has built them yet.
+Seven builds already have one: [Spark Racer](builds/spark-racer/booklet.pdf), [Quiz Buzzers](builds/quiz-buzzers/booklet.pdf), [Traffic Light](builds/traffic-light/booklet.pdf), [Steerable Rover](builds/steerable-rover/booklet.pdf), [Police Car](builds/police-car/booklet.pdf), [Rescue Helicopter](builds/rescue-helicopter/booklet.pdf) and [Steerable Tank](builds/steerable-tank/booklet.pdf). They were checked by computer, but nobody has built them yet.
 
 **Kits we own:** Intro to Circuits Kit and Expansion Kit, one of each.
 
