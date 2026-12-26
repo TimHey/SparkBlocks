@@ -2,6 +2,7 @@ shots/
 qshots/
 tshots/
 rshots/
+pshots/
 __pycache__/
 *.png
 *.pdf
