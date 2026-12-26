@@ -19,6 +19,8 @@ Getting this wrong is the easiest way to design a build that can't work.
 | USB-C power, 2x4 | 4 corners. One short end is –, the other is +. The port is in the middle of a long side, so keep that side open |
 | Wires, buttons, slide switches, resistors, photoresistors, 1x3 and 1x4 lights | The 2 end studs. Studs in the middle are plain |
 | Motor N20, 2x4 | 2, side by side, at the end away from the shaft |
+| Big motor R300, 4x4 | **Only 2,** at the two corners of one edge, like the speaker. The shaft points up from the round part, which sits a little away from that edge |
+| Potentiometer, 2x4 | 4 corners. + and – go in along one long side. OUT and – come out along the other, and – passes straight through |
 | Crossover, 2x4 | 4 corners. + and – trade sides from one end to the other |
 | Remote block, 2x4 | 4 corners. Power goes in along one long side and out along the other. Its eye stands on the output side and faces back over the input side |
 | Transistor, 2x4 | 4 corners. Facing the side marked Emitter and Base: Emitter is on the left, Base on the right. Behind Emitter is X, which isn't used. Behind Base is Collector. NPN and PNP are the same color, so read the label |
@@ -45,6 +47,12 @@ Since all the power starts at one end, carry it along with a row of wire blocks.
 - Which way the N20 turns for + and – is **(inferred)** from the Parade Float. Plan a test step for this too.
 - **Orange pulley wheel:** about 24 mm across. With the thin tire, about 30 mm **(inferred)**.
 - **Jumper wires:** the Conveyor uses 4 at once, so the set has at least 4. Lengths aren't given.
+
+## Big motor and fan blade
+
+- To mount the blade: motor shaft, then gray axle connector, then blue axle pin, then the blade on the pin's round end.
+- The blade has 7 fins and is about 49 mm across **(inferred)**. Keep bricks, wires and fingers clear of it.
+- The motor runs either way around. Swapping + and – only changes which way it spins.
 
 ## Small things
 
