@@ -22,7 +22,7 @@ Getting this wrong is the easiest way to design a build that can't work.
 | Big motor R300, 4x4 | **Only 2,** at the two corners of one edge, like the speaker. The shaft points up from the round part, which sits a little away from that edge |
 | Potentiometer, 2x4 | 4 corners. + and – go in along one long side. OUT and – come out along the other, and – passes straight through |
 | Crossover, 2x4 | 4 corners. + and – trade sides from one end to the other |
-| Remote block, 2x4 | 4 corners. Power goes in along one long side and out along the other. Its eye stands on the output side and faces back over the input side |
+| Remote block, 2x4 | 4 corners. Power goes in along one long side and out along the other. Its eye stands on the output side and faces back over the input side. Every button on the remote does the same thing: it switches the block on or off. So the remote alone can't steer |
 | Transistor, 2x4 | 4 corners. Facing the side marked Emitter and Base: Emitter is on the left, Base on the right. Behind Emitter is X, which isn't used. Behind Base is Collector. NPN and PNP are the same color, so read the label |
 | Siren IC, 2x4 | 4 corners. + and – at the ends of one long side, SPKR and – at the ends of the other. Looking from the power side toward the speaker side, + is on the left |
 | Speaker, 4x4 | **Only 2,** at the two corners of one edge. The round part fills most of the top, so reach them with 1-wide wires |
@@ -30,7 +30,7 @@ Getting this wrong is the easiest way to design a build that can't work.
 
 - Gold studs also connect through the bottom of the block. A wire block under the battery's gold corner works (the Night Light does this).
 - One figure in the Expansion Learning Guide (Fig 15) seems to show blocks powered from the port end of the battery. All the other drawings disagree with it, so it's probably a mistake in the picture.
-- The port end has 2 small holes for jumper wires, one on each side of the port.
+- The port end has 2 small holes for jumper wires, one on each side of the port. Unlike the studs there, the holes are live (Fig 16). The hole on the + side is + **(inferred)**.
 
 **Proof for the battery:** Expansion Assembly Guide PDF pages 21, 22, 36 and 52, Intro Learning Guide page 5 Fig 1, Expansion Learning Guide page 16 Fig 16.
 
@@ -47,6 +47,7 @@ Since all the power starts at one end, carry it along with a row of wire blocks.
 - Which way the N20 turns for + and – is **(inferred)** from the Parade Float. Plan a test step for this too.
 - **Orange pulley wheel:** about 24 mm across. With the thin tire, about 30 mm **(inferred)**.
 - **Jumper wires:** the Conveyor uses 4 at once, so the set has at least 4. Lengths aren't given.
+- **Wheels that spin freely:** put an orange wheel on a tan axle pin, like the Parade Float's trailer (steps 32 to 34). Use this when the left and right wheels must turn at different speeds.
 
 ## Big motor and fan blade
 
