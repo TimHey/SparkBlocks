@@ -42,7 +42,7 @@ Since all the power starts at one end, carry it along with a row of wire blocks.
 
 - **N20 motor:** 2 bricks tall. Shaft center is 9.6 mm above the bottom. The shaft sticks out about 13 mm.
 - The N20's 2 jumper holes are half way along one long side. The guides don't say which hole goes to which gold stud. Plan a test step, and let the builder swap the plugs.
-- Which way the N20 turns for + and – is **(inferred)** from the Parade Float. Plan a test step for this too.
+- Which way the N20 turns for + and – is **(inferred)** from the Parade Float. A build rolls forward when the motor's **back** gold stud is + and its **front** one is –, whether the shaft points left or right. A straight belt keeps the direction. Plan a test step for this too.
 - **Orange pulley wheel:** about 24 mm across. With the thin tire, about 30 mm **(inferred)**.
 - **Jumper wires:** the Conveyor uses 4 at once, so the set has at least 4. Lengths aren't given.
 
