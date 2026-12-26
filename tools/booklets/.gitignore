@@ -1,0 +1,7 @@
+shots/
+qshots/
+tshots/
+rshots/
+__pycache__/
+*.png
+*.pdf
