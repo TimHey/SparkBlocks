@@ -8,6 +8,12 @@ Open this folder in Claude Code and say:
 
 You get a plan in `builds/motorcycle/` that only uses parts we have.
 
+To get picture instructions too, say:
+
+> make a booklet for the motorcycle
+
+Four builds already have one: [Spark Racer](builds/spark-racer/booklet.pdf), [Quiz Buzzers](builds/quiz-buzzers/booklet.pdf), [Traffic Light](builds/traffic-light/booklet.pdf) and [Steerable Rover](builds/steerable-rover/booklet.pdf). They were checked by computer, but nobody has built them yet.
+
 **Kits we own:** Intro to Circuits Kit and Expansion Kit, one of each.
 
 ## What's here
@@ -17,6 +23,7 @@ You get a plan in `builds/motorcycle/` that only uses parts we have.
 - **docs/**: SparkBlocks guides, assembly booklets, help articles and product info
 - **builds/**: our plans
 - **scripts/parts.py**: looks up parts and checks a plan against inventory
+- **tools/booklets/**: checks a build stud by stud and makes its picture booklet
 
 ## Keep the inventory right
 

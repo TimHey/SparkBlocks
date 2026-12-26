@@ -1,6 +1,6 @@
 # SparkBlocks project
 
-Goal: turn "create a plan to build X" into a plan that works with the parts we own. Use the `plan-build` skill for that.
+Goal: turn "create a plan to build X" into a plan that works with the parts we own. Use the `plan-build` skill for that. To turn a plan into a picture booklet (PDF), use the `make-booklet` skill.
 
 ## Kits we own
 
@@ -16,9 +16,11 @@ Those two are all we have to build with. We don't own the theme kits (Walking An
 - `inventory/kits.csv`: which kits we own. `inventory/electronics.csv` and `bricks.csv`: what is in them. `extras.csv`: other bricks, and lost parts as negative numbers.
 - `reference/circuits.md`: read before designing any circuit
 - `reference/mechanics.md`: read before designing anything that moves
+- `reference/block-geometry.md`: read before placing blocks stud by stud. Which studs are gold, sizes in mm
 - `reference/source-conflicts.md`: counts and colors the official docs disagree on
 - `docs/text/`: learning guides as text. `docs/pdf/`: originals with figures. The assembly booklets are pictures only, so render pages with `pdftoppm` and look at them.
 - `docs/images/`: official parts pages
+- `tools/booklets/`: scripts that check a build and draw its booklet. `builds/*/booklet.pdf` are finished examples
 
 ## Rules
 
