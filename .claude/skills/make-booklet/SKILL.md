@@ -17,7 +17,7 @@ The scripts are in `tools/booklets/`. Read its `README.md` for setup and what ea
 
 ## 2. Write the build as data
 
-Copy the closest existing build (`car`, `quiz`, `traffic`, `rover`, `police` or `heli`: data, checker, pictures, booklet) and change it. Every part gets a position in studs and plates, and a step number. Say in the file's first line which way is front, left and up.
+Copy the closest existing build (`car`, `quiz`, `traffic`, `rover`, `police`, `heli` or `tank`: data, checker, pictures, booklet) and change it. Every part gets a position in studs and plates, and a step number. Say in the file's first line which way is front, left and up.
 
 ## 3. Check it, then fix the design
 
