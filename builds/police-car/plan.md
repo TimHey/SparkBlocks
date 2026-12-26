@@ -18,7 +18,9 @@
 - **Light sensor:** light switch > 47K resistor > transistor base > photoresistor > battery –
 - **Police light:** battery + > remote block > rainbow light > battery –
 - **Siren:** battery + > remote block > Siren IC > battery –, with the speaker on SPKR and –
-- **Motor:** battery + > remote block > motor > engine switch > battery –
+- **Motor:** battery + > remote block > engine switch > motor > battery –. The motor's back gold stud is + and its front one is –, which is forward. Its rod and the belt are on the car's right side.
+
+The green stud-to-wire block has no jumper wire in it. It only lifts the remote block's + up to the next layer.
 
 In bright light the photoresistor pulls the base down and the headlights stay off. In the dark it stops pulling, and the 47K resistor turns the transistor on.
 
@@ -33,7 +35,7 @@ In bright light the photoresistor pulls the base down and the headlights stay of
 1. **How dark it has to be.** The photoresistor's values aren't in the guides. By calculation the lights switch at about 10K of sensor resistance. Page 19 shows how to swap in the 10K or 100K resistor.
 2. **Motor, siren and light together through the remote block.** No official build in our two kits' booklets does this. The siren may wobble when the motor starts.
 3. **Remote signal.** A small wall keeps the police light off the sensor. It also blocks the remote's eye below about 25 degrees from the front.
-4. **Belt grip and motor direction.** Page 19 shows how to twist the belt if the car drives backward.
+4. **Belt grip and motor direction.** The direction comes from the Parade Float drawings, not from a real motor. Page 19 shows how to twist the belt if the car drives backward.
 5. **Color of the 1x2 lights.** The guide says white and the product page says red and green. The booklet says white. Any color works.
 
 ## If it doesn't work
@@ -43,3 +45,5 @@ See the fix-it page (20) in the booklet.
 ## Build notes
 
 What happened when we built it.
+
+**Dec 26 2026, before anyone built it:** the first version of this booklet had the motor's + and – the wrong way around, so the car would probably have driven backward. Steps 4, 5, 20 to 22, 24 and 26 changed. Don't mix pages from the two versions.

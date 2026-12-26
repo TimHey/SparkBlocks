@@ -13,7 +13,7 @@ technic-brick-1x4-green,2
 transistor-npn,1
 wire-1x4-black,2
 switch,2
-wire-1x3-black,1
+wire-1x3-black,3
 resistor-1x3-47k,1
 led-1x2,2
 wire-1x4-red,2
@@ -22,8 +22,8 @@ wire-1x2-red,3
 remote-block,1
 siren-ic,1
 speaker,1
-wire-1x3-red,2
-wire-1x2-black,3
+wire-1x2-black,2
+stud-to-wire,1
 led-rainbow,1
 plate-1x4-blue,3
 panel-1x2x2-clear,1
