@@ -17,10 +17,13 @@ Getting this wrong is the easiest way to design a build that can't work.
 |---|---|
 | Battery, 4x8 | **Only 2.** Both are at the short end **away from** the USB-C port: one corner is +, the other is –. Nothing at the port end is live, even though + and – are printed there too |
 | USB-C power, 2x4 | 4 corners. One short end is –, the other is +. The port is in the middle of a long side, so keep that side open |
-| Wires, buttons, slide switches, 1x3 and 1x4 lights | The 2 end studs. Studs in the middle are plain |
+| Wires, buttons, slide switches, resistors, photoresistors, 1x3 and 1x4 lights | The 2 end studs. Studs in the middle are plain |
 | Motor N20, 2x4 | 2, side by side, at the end away from the shaft |
 | Crossover, 2x4 | 4 corners. + and – trade sides from one end to the other |
-| Remote block, 2x4 | 4 corners. Power goes in at one end and out at the other |
+| Remote block, 2x4 | 4 corners. Power goes in along one long side and out along the other. Its eye stands on the output side and faces back over the input side |
+| Transistor, 2x4 | 4 corners. Facing the side marked Emitter and Base: Emitter is on the left, Base on the right. Behind Emitter is X, which isn't used. Behind Base is Collector. NPN and PNP are the same color, so read the label |
+| Siren IC, 2x4 | 4 corners. + and – at the ends of one long side, SPKR and – at the ends of the other. Looking from the power side toward the speaker side, + is on the left |
+| Speaker, 4x4 | **Only 2,** at the two corners of one edge. The round part fills most of the top, so reach them with 1-wide wires |
 | Stud to wire, 1x2 | 1, at one end. The wire hole is in the other end |
 
 - Gold studs also connect through the bottom of the block. A wire block under the battery's gold corner works (the Night Light does this).
@@ -28,6 +31,8 @@ Getting this wrong is the easiest way to design a build that can't work.
 - The port end has 2 small holes for jumper wires, one on each side of the port.
 
 **Proof for the battery:** Expansion Assembly Guide PDF pages 21, 22, 36 and 52, Intro Learning Guide page 5 Fig 1, Expansion Learning Guide page 16 Fig 16.
+
+**Proof for the transistor, siren and speaker:** Expansion Assembly Guide PDF pages 21 to 24, `BC1175` PDF page 12 Fig 13, `BC1030` PDF pages 17 and 21.
 
 ### Getting power to both ends of a build
 
