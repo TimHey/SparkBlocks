@@ -178,6 +178,36 @@ def add(s,p):
         for yy,sg,R in ((Y0,-1,RX),(Y1,1,RXn)):
             for cell,t in (() if p.get("both") else ((p["plus"],"+"),(p["minus"],"\u2013"))): s.text(t,((cell[0]+.5)*S,yy,zc),R,UP,5 if t=="+" else 1.4,"#0E2A3C")
             s.disc(((X0+X1)/2,yy,zc),'y',sg,3.0,"#FFFFFF",seg=28)
+    elif k=="npn":
+        s.box(X0,Y0,Z0,X1,Y1,Z1,c); studs(s,p,Z1,c,gold={(x,y),(x+1,y),(x,y+3),(x+1,y+3)}); zc=(Z0+Z1)/2; ink="#26300A"
+        s.text("EMITTER",(X1,Y0+7.4,zc+1.8),RY,UP,2.7,ink); s.text("BASE",(X1,Y1-5.4,zc+1.8),RY,UP,2.7,ink); s.text("NPN",(X1,(Y0+Y1)/2,zc-2),RY,UP,3.4,ink)
+        s.text("COLLECTOR",(X0,Y1-8.6,zc+1.8),RYn,UP,2.7,ink); s.text("X",(X0,Y0+4,zc+1.8),RYn,UP,2.7,ink); s.text("NPN",(X0,(Y0+Y1)/2,zc-2),RYn,UP,3.4,ink)
+    elif k=="siren":
+        s.box(X0,Y0,Z0,X1,Y1,Z1,c); studs(s,p,Z1,c,gold={(x,y),(x+1,y),(x,y+3),(x+1,y+3)}); zc=(Z0+Z1)/2
+        s.text("+",(X0,Y1-4,zc),RYn,UP,4); s.text("\u2013",(X0,Y0+4,zc),RYn,UP,1.2); s.text("SIREN",(X0,(Y0+Y1)/2,zc),RYn,UP,4)
+        s.text("SPKR",(X1,Y1-6.5,zc),RY,UP,3); s.text("\u2013",(X1,Y0+4,zc),RY,UP,1.2); s.text("SIREN",(X1,(Y0+Y1)/2-2,zc),RY,UP,3)
+    elif k=="speaker":
+        s.box(X0,Y0,Z0,X1,Y1,Z1,c); xc,yc=(X0+X1)/2+1.6,(Y0+Y1)/2
+        for yy in (Y0+4,Y1-4): s.cyl((X0+4,yy,Z1),'z',1.7,2.45,GOLD,seg=16)
+        s.cyl((xc,yc,Z1),'z',9.0,12.4,c,seg=44); s.disc((xc,yc,Z1+9),'z',1,10,"#3A3D42",.12,44); s.disc((xc,yc,Z1+9),'z',1,5,"#6A6E75",.24,32); side_text(s,p,"SPEAKER",4)
+    elif k=="ldr":
+        s.box(X0,Y0,Z0,X1,Y1,Z1,c); studs(s,p,Z1,c,gold={(x,y),e},skip={(x+i,y+j) for i in range(dx) for j in range(dy)}-{(x,y),e}); xc,yc=(X0+X1)/2,(Y0+Y1)/2
+        s.box(xc-3,yc-3,Z1,xc+3,yc+3,Z1+1.6,"#F4F1E6"); a=[(-2,-1.8),(2,-1.8),(2,-.6),(-2,-.6),(-2,.6),(2,.6),(2,1.8),(-2,1.8)]; zz=Z1+1.75
+        for (u0,v0),(u1,v1) in zip(a,a[1:]):
+            l,r,b,t=xc+min(u0,u1)-.22,xc+max(u0,u1)+.22,yc+min(v0,v1)-.22,yc+max(v0,v1)+.22; s.face([(l,b,zz),(r,b,zz),(r,t,zz),(l,t,zz)],"#C03A20",(0,0,1),newid=False)
+        side_text(s,p,"SENSOR",4,faces="LR" if dx>dy else "FB")
+    elif k=="resistor":
+        s.box(X0,Y0,Z0,X1,Y1,Z1,c); studs(s,p,Z1,c,gold={(x,y),e}); side_text(s,p,p["ohm"],5,faces="LR" if dx>dy else "FB")
+    elif k=="rainbow":
+        zc=(Z0+Z1)/2; q=(Y1-Y0)/4
+        if p.get("lit"):
+            for i,cc in enumerate(p.get("litc",("#FF4A4A","#FF4A4A","#4A86FF","#4A86FF"))): s.box(X0,Y0+i*q,Z0,X1,Y0+(i+1)*q,Z1,cc)
+        else: s.box(X0,Y0,Z0,X1,Y1,Z1,c)
+        studs(s,p,Z1,c,gold={(x,y),e}); a,b=(Y1-4,Y0+4) if p["plus"][1]>p["minus"][1] else (Y0+4,Y1-4)
+        for xx,sg,R in ((X0,-1,RYn),(X1,1,RY)):
+            s.text("+",(xx,a,zc),R,UP,5,"#0E2A3C"); s.text("\u2013",(xx,b,zc),R,UP,1.4,"#0E2A3C")
+            if not p.get("lit"):
+                for i,cc in enumerate(("#E23B3B","#F2B51D","#2E9A3F","#2C6BE0")): s.disc((xx,(Y0+Y1)/2-4.5+3*i,zc),'x',sg,1.3,cc,.15)
     elif k=="button":
         s.box(X0,Y0,Z0,X1,Y1,Z1,c); studs(s,p,Z1,c,gold={(x,y),e},skip={(x+i,y+j) for i in range(dx) for j in range(dy)}-{(x,y),e})
         xc,yc=(X0+X1)/2,(Y0+Y1)/2; s.box(xc-3.2,yc-3.2,Z1,xc+3.2,yc+3.2,Z1+2.2,"#F4F4F2"); s.cyl((xc,yc,Z1+2.2),'z',1.0 if p.get("lit") else 2.2,1.9,"#4A4D50")
