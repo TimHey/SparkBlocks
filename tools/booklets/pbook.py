@@ -16,12 +16,12 @@ ST={
  1:("Put the 2 long blue beams on the gray baseplate. Leave 2 empty rows of studs between them. The beams stick out 2 studs past each end of the plate.",[("FRONT of the car",.70,.02,"front",GRN)]),
  2:("Add 3 red bricks between the beams. Leave 3 empty studs at the FRONT, then a brick, 5 empty studs, a brick, 5 empty studs, and the last brick at the very BACK.",[("3 empty",.74,.02,"a",GREY),("5 empty",.40,.02,"b",GREY),("5 empty",.02,.16,"c",GREY)]),
  3:("Press on the battery. The USB hole goes at the FRONT. The side marked + goes on this side. That is the car's RIGHT side.",[("USB hole = FRONT",.70,.02,"usb",GRN),("+ side = RIGHT",.06,.06,"plus",RED)]),
- 4:("Look at the car from its BACK, LEFT corner. Slide a yellow bushing onto the motor's rod, then press on the motor. The rod sticks out on the LEFT. The gold studs go on the RIGHT.",[("Rod on the LEFT",.02,.08,"shaft",RED),("Gold studs",.72,.88,"gold",GOLD),("Bushing",.02,.36,"bush",BLUE)]),
- 5:("Turn the car to see the BACK, RIGHT corner. Fill the trunk with 3 big red bricks. They go across both beams.",[]),
+ 4:("Turn the car to see its BACK, RIGHT corner. Slide a yellow bushing onto the motor's rod, then press on the motor. The rod sticks out on the RIGHT. The gold studs go on the LEFT.",[("Rod on the RIGHT",.74,.08,"shaft",RED),("Gold studs",.02,.88,"gold",GOLD),("Bushing",.80,.36,"bush",BLUE)]),
+ 5:("Fill the trunk with 3 big red bricks. They go across both beams.",[]),
  6:("Add 2 red beams on top, one along each side.",[]),
  7:("Take the car off the baseplate. Push the 3 axles through both beams. Count the holes from the FRONT: use holes 1, 7 and 13.",[("Hole 1",.80,.02,"a",BLUE),("Hole 7",.42,.02,"b",BLUE),("Hole 13",.02,.10,"c",BLUE)]),
  8:("Push a wheel onto each end of every axle. Leave a tiny gap so they spin easily. Give the car a push. Does it roll?",[]),
- 9:("Unplug the charger first! Look from the BACK. At the FRONT, add a green brick, then the lime NPN transistor.\nThe words EMITTER and BASE face you. EMITTER is on the LEFT.",[("EMITTER on the left",.02,.66,"em",INK),("BASE on the right",.40,.10,"base",INK)]),
+ 9:("Unplug the charger first! Look from the BACK. At the FRONT, add a green brick, then the lime NPN transistor.\nThe words EMITTER and BASE face you. EMITTER is on the LEFT.",[("EMITTER on the left",.02,.66,"em",INK),("BASE on the right",.76,.10,"base",INK)]),
  10:("Add a green brick, a big red brick, a long BLACK wire on the LEFT, and a slide switch on the RIGHT. This is the LIGHT switch.",[("Light switch",.0,.06,"sw",BLUE),("Black wire 1x4",.68,.90,"bw",INK)]),
  11:("Put a BLACK 1x3 wire on the LEFT and the 47K resistor on the RIGHT. A small red brick goes between their front ends.",[("47K resistor",.0,.06,"r",RED),("Black wire 1x3",.70,.90,"bw",INK)]),
  12:("Add the 2 headlights. The + on both lights goes at the very FRONT. Fill the middle with 2 red bricks.",[("+ at the front",.30,.0,"rp",RED),("+ at the front",.72,.92,"lp",RED)]),
@@ -32,19 +32,19 @@ ST={
  17:("Turn the light switch off. Look from the BACK. Add the REMOTE block. Its + marks go on the RIGHT, and its tall black eye sits near the motor. Add a big red brick and a small red brick in front of it.",[("Remote's eye",.02,.86,"eye",BLUE),("+ marks this side",.62,.10,"plus",RED)]),
  18:("Put the second slide switch across the motor. This is the ENGINE switch.",[("Engine switch",.02,.86,"sw",BLUE)]),
  19:("Add the purple SIREN block. Its + and \u2013 side faces the engine switch, with + on the RIGHT. Behind it goes the SPEAKER. The speaker's 2 gold studs go next to the siren.",[("Siren: + on the RIGHT",.70,.10,"plus",RED),("Speaker's gold stud",.36,.0,"spk",GOLD)]),
- 20:("Join the siren to the speaker with 2 small RED wires.",[("Small red wires",.60,.04,"a",RED),("",0,0,"b",RED)]),
- 21:("RIGHT side: add a RED 1x3 wire, from the remote block to the siren.\nLEFT side: add 2 small BLACK wires in a line.",[("Red wire 1x3",.62,.04,"red",RED),("2 black wires",.02,.86,"b1",INK),("",0,0,"b2",INK)]),
- 22:("Turn the car to see its LEFT side. Add a small BLACK wire to join the 2 below it. On the RIGHT, stack another RED 1x3 wire on the first one.\nPut the color changing light across the top, above the remote's eye. Its + goes on the RIGHT.",[("+ on the RIGHT",.66,.92,"plus",RED),("Black wire",.02,.06,"black",INK),("Red wire 1x3",.80,.72,"red",RED)]),
+ 20:("Join the siren to the speaker with 2 small BLACK wires.",[("Small black wires",.60,.04,"a",INK),("",0,0,"b",INK)]),
+ 21:("RIGHT side: add the green block to the remote block. Its GOLD stud goes next to the engine switch. Then add a small RED wire, from the switch to the siren.\nLEFT side: add a BLACK 1x3 wire.",[("Red wire 1x2",.40,.0,"red",RED),("Green block: GOLD stud here",.76,.08,"gold",GRN),("Black wire 1x3",.02,.86,"black",INK)]),
+ 22:("LEFT side: stack another BLACK 1x3 wire on the first one. RIGHT side: add a small RED wire. It joins the green block's GOLD stud to the red wire.\nPut the color changing light across the top, above the remote's eye. Its + goes on the RIGHT.",[("+ on the RIGHT",.36,.97,"plus",RED),("Black wire 1x3",.02,.86,"black",INK),("Red wire 1x2",.62,.02,"red",RED)]),
  23:("Point the remote at the car and press any button. Do the siren and the police light start? Press again. Do they stop?\nIf the yellow bushing spins, slide the ENGINE switch the other way. It should be OFF for this test.",[("Police light",.06,.90,"roof",BLUE),("Speaker",.02,.12,"spk",BLUE)]),
- 24:("The ENGINE switch is behind the police light. Slide it on. Press a button on the remote. Does the bushing spin? From this side, it should turn the opposite way from clock hands. Press again to stop.\nIf it turns the wrong way, see page 19.",[("Engine switch",.66,.92,"sw",BLUE)]),
+ 24:("The ENGINE switch is behind the police light. Slide it on. Press a button on the remote. Does the bushing spin? From this side, it should turn the same way as clock hands. Press again to stop.\nIf it turns the wrong way, see page 19.",[("Engine switch",.02,.92,"sw",BLUE)]),
  25:("Turn both switches off. Add 2 red bricks behind the sensor and 1 more on top. That wall hides the police light from the sensor. Add 3 blue plates in a stack, the clear windshield and your yellow driver. Keep the studs next to the driver empty so the remote's eye can see out.",[("Wall",.10,.92,"wall",RED),("Windshield",.32,.92,"glass",BLUE),("Driver",.62,.02,"driver",GOLD),("3 blue plates",.0,.62,"blue",BLUE)]),
- 26:("Hook the rubber band around the FRONT wheel, under the MIDDLE wheel, and over the yellow bushing. It sits in the grooves. The back wheel has no band. Slide the bushing so the band runs straight.",[("1",.10,.0,"front",GRN),("2",.42,.0,"mid",GRN),("3",.62,.0,"shaft",GRN)]),
+ 26:("Hook the rubber band around the FRONT wheel, under the MIDDLE wheel, and over the yellow bushing. It sits in the grooves. The back wheel has no band. Slide the bushing so the band runs straight.",[("1",.85,.0,"front",GRN),("2",.53,.0,"mid",GRN),("3",.33,.0,"shaft",GRN)]),
 }
 TEST={16:"TEST 1: HEADLIGHTS",23:"TEST 2: SIREN",24:"TEST 3: ENGINE"}
 GLOW={16:("l","r"),23:("roof",),24:()}
-def aclock(cx,cy,r):
-    c.setStrokeColor(GRN); c.setLineWidth(3.5); c.arc(cx-r,cy-r,cx+r,cy+r,-40,240); a=math.radians(200); x,y=cx+r*math.cos(a),cy+r*math.sin(a)
-    c.setFillColor(GRN); p=c.beginPath(); p.moveTo(x-7,y+3); p.lineTo(x+7,y+2); p.lineTo(x+1,y-10); p.close(); c.drawPath(p,fill=1,stroke=0)
+def clock(cx,cy,r):
+    c.setStrokeColor(GRN); c.setLineWidth(3.5); c.arc(cx-r,cy-r,cx+r,cy+r,-20,240); a=math.radians(-20); x,y=cx+r*math.cos(a),cy+r*math.sin(a)
+    c.setFillColor(GRN); p=c.beginPath(); p.moveTo(x+7,y+3); p.lineTo(x-7,y+2); p.lineTo(x-1,y-10); p.close(); c.drawPath(p,fill=1,stroke=0)
 def step(n,x):
     w=(W-28)/2; ix=x+16; iw=w-32
     if n in TEST: box(x+8,40,w-16,H-28-34,CREAM,SUN,12,2.5)
@@ -54,9 +54,9 @@ def step(n,x):
     t,calls=ST[n]; size=12.5; lines=wrap(t,"B",size,iw); base=50+(len(lines)-1)*size*1.3; text(t,ix,base,iw,size,"B",INK,1.3)
     py=base+24; ph=H-118-py; pj=draw(f"s{n:02d}",ix+4,py+8,iw-8,ph-10,GLOW.get(n,())); pt=meta[f"s{n:02d}"]["pts"]
     if n==24:
-        gx,gy=ix+44,py+40; q=pj(pt["shaft"]); c.setStrokeColor(GRN); c.setLineWidth(2); c.line(gx+20,gy+26,q[0],q[1]); c.setFillColor(GRN); c.circle(q[0],q[1],3.6,fill=1,stroke=0)
-        c.setFillColor(white); c.setStrokeColor(GRN); c.setLineWidth(1.5); c.circle(gx,gy,33,fill=1,stroke=1); aclock(gx,gy-1,22)
-        c.setFillColor(HexColor("#5A5E62")); c.rect(gx-8,gy-3,16,6,fill=1,stroke=0); c.rect(gx-3,gy-8,6,16,fill=1,stroke=0); head("Spins this way",gx+40,gy-14,14,GRN)
+        gx,gy=ix+iw-54,py+44; q=pj(pt["shaft"]); c.setStrokeColor(GRN); c.setLineWidth(2); c.line(gx-20,gy+26,q[0],q[1]); c.setFillColor(GRN); c.circle(q[0],q[1],3.6,fill=1,stroke=0)
+        c.setFillColor(white); c.setStrokeColor(GRN); c.setLineWidth(1.5); c.circle(gx,gy,33,fill=1,stroke=1); clock(gx,gy-1,22)
+        c.setFillColor(HexColor("#5A5E62")); c.rect(gx-8,gy-3,16,6,fill=1,stroke=0); c.rect(gx-3,gy-8,6,16,fill=1,stroke=0); c.setFillColor(GRN); c.setFont("F",12); c.drawCentredString(gx-4,gy-48,"Spins this way")
     for i,(lab,fx,fy,k,col) in enumerate(calls):
         if not lab: continue                           # drawn with the label before it
         ls=wrap(lab,"B",10.5,80); ww=max(pdfmetrics.stringWidth(l,"B",10.5) for l in ls)+14; bx=min(ix+fx*iw,ix+iw-ww); by=py+fy*(ph-24)
@@ -81,7 +81,7 @@ box(x2-10,52,cw+10,H-116,HexColor("#FFF0EE"),RED,12,2); head("Safety",x2+4,y-10,
 bullets(["The remote has a coin battery inside. Swallowing one can badly hurt a child in two hours. Keep its cover closed tight. If one is swallowed, get emergency help right away.","Keep the charger unplugged while you build. A transistor put in backward can get hot and be ruined if the battery is charging.","The siren is loud. Keep the speaker away from ears. Page 19 has a quiet mode.","Gold studs carry electricity. Never lay metal, such as coins, keys or foil, across them.","Never join the battery's + side straight to its \u2013 side with wire blocks.","If any block feels hot, turn both switches off, unplug the charger and take the blocks off the battery.","Keep hair, fingers and sleeves away from the wheels and the rubber band.","Drive on the floor, away from stairs, water and pets. Small parts are not for children under 3."],x2+4,y-38,cw-18,12.6,7.5,RED); end()
 # 3 parts
 frame("Find these parts"); cnt=collections.Counter(p["inv"] for p in PARTS); cols=8; cwid=(W-2*M)/cols; rh=114
-NOTE={"Black axle, 6 long":"48 mm long","NPN transistor":"it must say NPN","47K resistor 1x3":"it must say 47K","Rainbow light 1x4":"color changing"}
+NOTE={"Black axle, 6 long":"48 mm long","NPN transistor":"it must say NPN","47K resistor 1x3":"it must say 47K","Rainbow light 1x4":"color changing","Stud-to-wire block":"green, 1 gold stud"}
 items=[(k,cnt[k]) for k in ORDER]+[("Remote control",1)]; assert len(items)<=32
 for i,(k,n) in enumerate(items):
     x=M+(i%cols)*cwid; y=H-72-(i//cols+1)*rh+4; box(x+3,y,cwid-6,rh-7,PALE,None)
@@ -115,8 +115,8 @@ for a,b,k in (("The headlights stay off in a dark room","Use the 10K resistor 1x
 text("Shiny lamps, sunny windows and shadows all change the light. Test the car where you will play.",M+4,y,lw,12.5)
 draw("s14",M+20,46,lw-40,y-70)
 x=M+lw+36; rw=W-M-x-4; y=H-88; c.setStrokeColor(SUN); c.setLineWidth(3); c.line(x-18,44,x-18,H-66)
-head("Quiet mode",x,y,17); y=text("Too loud? Lift off one of the 2 small red wires next to the speaker. The car still drives and flashes. Put the wire back for the siren.",x,y-22,rw,12.5)-6
-pj=draw("s20",x+6,y-150,rw-90,150); callout("Lift one off",x+rw-84,y-120,pj(meta["s20"]["pts"]["a"]),RED); y-=172
+head("Quiet mode",x,y,17); y=text("Too loud? Lift off one of the 2 small black wires next to the speaker. The car still drives and flashes. Put the wire back for the siren.",x,y-22,rw,12.5)-6
+pj=draw("s20",x+6,y-150,rw-90,150); callout("Lift one off",x+rw-84,y-120,pj(meta["s20"]["pts"]["a"]),INK); y-=172
 head("Drives backward?",x,y,17); y=text("Unhook the band from the yellow bushing. Twist the band half a turn so it makes a number 8. Hook it back on the bushing. Now the wheels turn the other way.",x,y-22,rw,12.5)-6
 def belt(cx,cy,cross):
     R,r,d=26,9,88; c.setStrokeColor(HexColor("#D9A800")); c.setLineWidth(4); s_=(R+r)/d if cross else (R-r)/d; a=math.acos(s_)
@@ -131,9 +131,10 @@ frame("Fix-it page"); rows=[("Nothing works","Charge the battery, then unplug th
  ("One headlight is dark","Turn that light around so its + is at the very front. Press it down hard."),
  ("The headlights flicker","The sensor may see the flashing police light. Check the little red wall behind the sensor from step 25."),
  ("The remote does nothing","Pull out the remote's plastic tab. Stand in front of the car, point the remote down at it, and move closer. Check that the remote block's + marks are on the RIGHT. Still hard to reach? Take off the top brick of the little red wall."),
- ("Police light works, but no siren","Check the 2 small red wires. Check that the siren's + is on the RIGHT, next to the engine switch. Check that the speaker's gold studs are next to the siren."),
+ ("Police light works, but no siren","Check the 2 small black wires. Check that the siren's + is on the RIGHT, next to the engine switch. Check that the speaker's gold studs are next to the siren."),
  ("The siren sounds strange","A little wobble is normal when the motor runs. If it gets worse, charge the battery."),
  ("The bushing spins but the car sits still","Push the bushing and wheels on tight. Check that the band sits in the grooves. If a wheel rubs, pull it out a tiny bit."),
+ ("Siren but no motor","Is the engine switch on? Check step 4: the motor's rod goes on the RIGHT."),
  ("The motor hums but won't turn","Press the remote to stop, then turn the engine switch off. Something is stuck. Take off the band and see if the wheels roll freely.")]
 y=H-82
 for i,(a,b) in enumerate(rows):
@@ -157,7 +158,7 @@ node(622,452,112,44,"PHOTO SENSOR","#8E2A28",white,"works the gate"); c.setDash(
 wire([(541,442),(541,508),(94,508),(94,440)],INK)
 wire([(144,300),(178,300)],RED); node(178,278,118,44,"REMOTE BLOCK","#41454F",white,"needs a press")
 wire([(296,300),(316,300)],RED,False); wire([(316,300),(316,354),(350,354)],RED); wire([(316,300),(350,300)],RED); wire([(316,300),(316,246),(350,246)],RED)
-node(350,334,150,40,"POLICE LIGHT","#5B8DEF"); node(350,280,150,40,"SIREN + SPEAKER","#6E2C9C"); node(350,226,150,40,"MOTOR","#F47B12",INK); wire([(500,246),(530,246)],INK); node(530,226,128,40,"ENGINE SWITCH","#41454F")
+node(350,334,150,40,"POLICE LIGHT","#5B8DEF"); node(350,280,150,40,"SIREN + SPEAKER","#6E2C9C"); node(350,226,150,40,"ENGINE SWITCH","#41454F"); wire([(500,246),(530,246)],RED); node(530,226,128,40,"MOTOR","#F47B12",INK)
 wire([(500,354),(700,354)],INK,False); wire([(500,300),(700,300)],INK,False); wire([(658,246),(700,246)],INK,False); wire([(700,354),(700,204),(94,204),(94,250)],INK)
 c.setFont("B",11); c.setFillColor(RED); c.drawString(148,427,"+"); c.drawString(148,307,"+"); c.setFillColor(INK); c.drawString(290,514,"back to \u2013"); c.drawString(290,190,"back to \u2013")
 y=text("Electricity leaves the battery's + side, does a job, and comes back to the \u2013 side. A path with no gaps is called a circuit. This car has two: one for the headlights and one for everything the remote starts.",M+10,166,W-2*M-20,12.8,"B")-5

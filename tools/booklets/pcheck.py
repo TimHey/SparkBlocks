@@ -66,7 +66,8 @@ def solve(parts,light,engine,remote,dark,cut=()):
             a,b=g(x,y),g(X,Y)
             if light if p["sid"]=="lights" else engine: u(a,b)
         elif k in("led","rainbow"): L[k+str(p["plus"])]=(g(*p["plus"]),g(*p["minus"]))
-        elif k=="motor": a,b=(g(8,3),g(9,3)) if p.get("flip") else (g(9,0),g(8,0)); L["motor"]=(a,b)        # (plus, minus) to drive forward
+        elif k=="motor": yy=y+3 if p.get("flip") else y; L["motor"]=(g(x+1,yy),g(x,yy))      # (plus, minus) to drive forward: BACK stud +, FRONT stud -, whichever side the rod is on (Parade Float; same as check.py, rcheck.py, kcheck.py)
+        elif k=="stw": g(*(p["gold"] if not t180 else (x,y)))
         elif k=="npn":
             c=dict(E=(X,y),B=(X,Y),X=(x,y),C=(x,Y)) if not t180 else dict(E=(x,Y),B=(x,y),X=(X,Y),C=(X,y))
             q={m:g(*c[m]) for m in "EBXC"}; pins.update({"T"+m:v for m,v in q.items()})
@@ -127,7 +128,14 @@ for p in PARTS:
 BAD=[variant("right headlight turned around",lambda p:p["kind"]=="led" and p["y"]==3,**swap),variant("left headlight turned around",lambda p:p["kind"]=="led" and p["y"]==0,**swap),
  variant("roof light turned around",lambda p:p["kind"]=="rainbow",**swap),variant("transistor turned around",lambda p:p["kind"]=="npn",turned=True),
  variant("siren turned around",lambda p:p["kind"]=="siren",turned=True),variant("remote block turned around",lambda p:p["kind"]=="remote",turned=True),
- variant("motor turned around",lambda p:p["kind"]=="motor",flip=False)]
+ variant("motor turned around",lambda p:p["kind"]=="motor",flip=lambda p:not p.get("flip")),
+ variant("green block turned around",lambda p:p["kind"]=="stw",turned=True)]
+# a wire of the chase circuit put on one stud too far forward or back, where it fits
+for w in (p for p in PARTS if p["kind"]=="wire" and p["step"]>=20):
+    for d in (-1,1):
+        q={**w,"x":w["x"]+d}; rest=[p for p in PARTS if p["step"]<=w["step"] and p is not w]
+        if any(cells(q)&cells(r) and q["z"]<r["z"]+r["dz"] and r["z"]<q["z"]+q["dz"] for r in rest if r["dx"] and r["dy"] and r["dz"]): continue
+        bad=any(solve(rest+[q],*s)["short"] for s in states); BAD.append(bad); print(f"  mistake: {w['inv']} at {w['x'],w['y'],w['z']} moved {d:+d}: short circuit: {'YES' if bad else 'no'}")
 if any(BAD): print("  NOTE: a mistake above can short the battery; the booklet must warn about it")
 # 5 light level where the headlights switch: sensor resistance above R*Vbe/(V-Vbe)
 for V in (3.4,3.7,4.2):
@@ -155,7 +163,10 @@ if leak: fail("police light shines on the sensor")
 # 6c a finger must reach the engine switch: nothing above it, and nothing above the studs behind it
 for b in real:
     if b["z"]>=12 and cells(b)&{(9,1),(9,2),(10,1),(10,2)}: fail(f"engine switch is covered by {b['inv']}")
-# 7 belt
+# 7 belt: rod, bushing and band on the same side as each other
+mo=next(p for p in PARTS if p["kind"]=="motor"); bu=next(p for p in PARTS if p["kind"]=="bush"); bd=next(p for p in PARTS if p["kind"]=="band"); side="LEFT" if mo.get("flip") else "RIGHT"
+print("motor rod, bushing and band are on the",side)
+if (bu["y"]<0)!=(side=="LEFT") or (bd["y"]<0)!=(side=="LEFT"): fail("bushing or band is not on the motor rod's side")
 def hull(cs,n=1440): return sum(max(x*math.cos(a)+z*math.sin(a)+r for x,z,r in cs)*2*math.pi/n for a in (2*math.pi*i/n for i in range(n)))
 g_,b_,ax=11.0,2.9,5.8; fl=hull([(16,ax,g_),(56,ax,g_),(8,6*P+3*P+9.6,b_)])
 for dz in(-2,0,2):

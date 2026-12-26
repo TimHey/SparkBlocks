@@ -3,7 +3,9 @@ x: 0 = FRONT (USB end) .. 16 = BACK.  y: 0 = driver's LEFT (battery minus) .. 4 
 
 Two separate circuits:
   headlights: battery + > light switch > lights > transistor > battery -, steered by the photo sensor and a 47K resistor
-  chase mode: battery > remote block > roof light, siren + speaker, and motor (through the engine switch)
+  chase mode: battery > remote block > roof light, siren + speaker, and engine switch > motor
+
+Motor direction comes from the Parade Float: the car drives forward when the motor's BACK gold stud is + and its FRONT one is -.
 """
 from car import part, YEL, RED, BLK, GRN, LG, ORG, BLU, CLR, WOR
 DRED="#8E2A28"; LIME="#C3E01F"; PUR="#6E2C9C"; SPK="#1F5FCF"
@@ -14,7 +16,7 @@ STOCK = {   # both kits together
  "Red brick 2x4":6, "Red beam 1x6":2, "NPN transistor":2, "47K resistor 1x3":1, "Photo sensor":2, "White light 1x2":2,
  "Rainbow light 1x4":1, "Siren block":1, "Speaker block":1, "Remote block":1, "Slide switch":2,
  "Red wire 1x4":4, "Red wire 1x3":3, "Red wire 1x2":3, "Black wire 1x4":4, "Black wire 1x3":3, "Black wire 1x2":3,
- "Blue plate 1x4":8, "Clear panel 1x2":12, "Yellow round brick 2x2":2,
+ "Blue plate 1x4":8, "Clear panel 1x2":12, "Yellow round brick 2x2":2, "Stud-to-wire block":4,
 }
 HOLE="Red brick 1x2 with hole"
 def wire(col, x, y, z, dx, dy, step):
@@ -28,8 +30,8 @@ PARTS = [
  part("brickh",HOLE,9,1,0,1,2,3,RED,2),
  part("brickh",HOLE,15,1,0,1,2,3,RED,2),
  part("battery","Battery block",0,0,3,8,4,3,YEL,3),
- part("bush","Yellow half bushing",9,-.5,6,0,0,0,YEL,4),
- part("motor","N20 motor",8,0,3,2,4,6,ORG,4,flip=True),            # shaft on the LEFT, gold studs on the RIGHT
+ part("bush","Yellow half bushing",9,4,6,0,0,0,YEL,4),
+ part("motor","N20 motor",8,0,3,2,4,6,ORG,4),                      # rod on the RIGHT, gold studs on the LEFT: front (8,0) meets the remote block's -, back (9,0) the engine switch
  part("brick","Red brick 2x4",10,0,3,2,4,3,RED,5),
  part("brick","Red brick 2x4",12,0,3,2,4,3,RED,5),
  part("brick","Red brick 2x4",14,0,3,2,4,3,RED,5),
@@ -67,13 +69,13 @@ PARTS = [
  # siren and speaker in the trunk
  part("siren","Siren block",10,0,9,2,4,3,PUR,19),                   # + (10,3)  - (10,0)  out (11,0) (11,3)
  part("speaker","Speaker block",12,0,9,4,4,3,SPK,19),               # gold studs (12,0) (12,3)
- wire("Red",11,3,12,2,1,20),
- wire("Red",11,0,12,2,1,20),
- wire("Red",8,3,12,3,1,21),
- wire("Black",7,0,12,2,1,21),
- wire("Black",9,0,12,2,1,21),
- wire("Black",8,0,15,2,1,22),
- wire("Red",8,3,15,3,1,22),
+ wire("Black",11,3,12,2,1,20),
+ wire("Black",11,0,12,2,1,20),
+ part("stw","Stud-to-wire block",7,3,12,2,1,3,"#1F7A3A",21,gold=(8,3),hole="-x"),   # only a riser: lifts the remote's + output to the next layer
+ wire("Red",9,3,12,2,1,21),                                         # engine switch and siren +
+ wire("Black",8,0,12,3,1,21),                                       # passes over the engine switch without touching it
+ wire("Black",8,0,15,3,1,22),
+ wire("Red",8,3,15,2,1,22),
  part("rainbow","Rainbow light 1x4",8,0,18,1,4,3,CLR,22,plus=(8,3),minus=(8,0)),   # above the remote's eye, clear of the engine switch
  # looks
  part("brickh",HOLE,3,1,12,1,2,3,RED,25),
@@ -84,6 +86,6 @@ PARTS = [
  part("plate","Blue plate 1x4",0,0,17,4,1,1,BLU,25),
  part("panel","Clear panel 1x2",4,1,12,1,2,6,CLR,25),
  part("round","Yellow round brick 2x2",5,0,12,2,2,3,YEL,25),
- part("band","Yellow rubber band",0,-1,0,0,0,0,YEL,26),
+ part("band","Yellow rubber band",0,4,0,0,0,0,YEL,26),
 ]
 LAST=26
