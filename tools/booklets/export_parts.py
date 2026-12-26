@@ -1,5 +1,5 @@
 """Writes builds/<name>/parts.csv from the build data, so the two always match.
-usage: export_parts.py [car|quiz|traffic|rover|police ...]   (no names = all)"""
+usage: export_parts.py [car|quiz|traffic|rover|police|heli ...]   (no names = all)"""
 import collections, csv, importlib, os, sys
 # booklet name -> part_id in inventory/
 IDS={
@@ -51,14 +51,24 @@ IDS={
  "Photo sensor": "photoresistor",
  "Rainbow light 1x4": "led-rainbow",
  "Siren block": "siren-ic",
- "Speaker block": "speaker"
+ "Speaker block": "speaker",
+ "Yellow beam 1x12": "technic-brick-1x12-yellow",
+ "Yellow plate 2x6": "plate-2x6-yellow",
+ "White light 1x4": "led-warm-white",
+ "Big motor": "motor-r300",
+ "Yellow curved slope 1x6": "curved-slope-1x6-yellow",
+ "Blue axle pin": "axle-pin-blue",
+ "Gray connector": "axle-connector-gray",
+ "Fan blade": "fan-blade-gray"
 }
-FOLDER={"car":"spark-racer","quiz":"quiz-buzzers","traffic":"traffic-light","rover":"steerable-rover","police":"police-car"}
+FOLDER={"car":"spark-racer","quiz":"quiz-buzzers","traffic":"traffic-light","rover":"steerable-rover","police":"police-car","heli":"rescue-helicopter"}
 # things a build needs that are not in PARTS. jumper-wires counts sets, not single wires.
 EXTRA={"car":{"Remote control":1,"Black wire 1x2":1},"rover":{"Gray brick 1x1":4,"Jumper wire":1},"police":{"Remote control":1}}   # the car's extra black wire is for the motor fix, page 16
 root=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","builds")
 for m in sys.argv[1:] or FOLDER:
     n=collections.Counter(p["inv"] for p in importlib.import_module(m).PARTS); n.update(EXTRA.get(m,{}))
+    if n["Jumper wire"]: n["Jumper wire"]=1   # one set, however many wires
+    n=+n
     d=os.path.join(root,FOLDER[m]); os.makedirs(d,exist_ok=True)
     with open(os.path.join(d,"parts.csv"),"w",newline="",encoding="utf-8") as f:
         w=csv.writer(f,lineterminator="\n"); w.writerow(("part_id","qty")); w.writerows((IDS[k],v) for k,v in n.items())

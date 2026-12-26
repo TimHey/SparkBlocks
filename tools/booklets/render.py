@@ -240,6 +240,45 @@ def add(s,p):
         s.cyl(((X0+X1)/2,(Y0+Y1)/2,Z0),'z',Z1-Z0,7.8,c,seg=36); studs(s,p,Z1,c)
     elif k=="panel":
         s.box(X0,Y0,Z0,X1,Y1,Z0+2.4,c); s.box(X0+5.6,Y0,Z0+2.4,X1,Y1,Z1-2.4,c); s.box(X0,Y0,Z1-2.4,X1,Y1,Z1,c); studs(s,p,Z1,c)
+    elif k=="batteryb":                                  # battery with the USB hole at the back and + on the left
+        s.box(X0,Y0,Z0,X1,Y1,Z1,c); studs(s,p,Z1,c,gold={(x,y),(x,y+3)}); side_text(s,p,"BATTERY",4,"#222222","LR"); zc=(Z0+Z1)/2
+        for xx in (X0+4,X1-4): s.text("+",(xx,Y0,zc),RX,UP,3.6,"#222222"); s.text("\u2013",(xx,Y1,zc),RXn,UP,1.1,"#222222")
+        s.text("+",(X0,Y0+4,zc),RYn,UP,3.6,"#222222"); s.text("\u2013",(X0,Y1-4,zc),RYn,UP,1.1,"#222222")
+        s.face([(X1+.12,Y0+11,zc-1.6),(X1+.12,Y0+21,zc-1.6),(X1+.12,Y0+21,zc+1.6),(X1+.12,Y0+11,zc+1.6)],"#33342F",(1,0,0))
+    elif k=="ledy":                                      # plain 1x4 light that lies across the build
+        on=p.get("lit"); zc=(Z0+Z1)/2; s.box(X0,Y0,Z0,X1,Y1,Z1,np.array([255,240,170.]) if on else rgb(c)); studs(s,p,Z1,c,gold={(x,y),e})
+        a,b=(Y1-4,Y0+4) if p["plus"][1]>p["minus"][1] else (Y0+4,Y1-4)
+        for xx,sg,R in ((X0,-1,RYn),(X1,1,RY)):
+            s.text("+",(xx,a,zc),R,UP,5,"#0E2A3C"); s.text("\u2013",(xx,b,zc),R,UP,1.4,"#0E2A3C"); s.disc((xx,(Y0+Y1)/2,zc),'x',sg,3.0,"#FFF6C0" if on else "#FFFFFF",seg=28)
+    elif k=="r300":                                      # the Intro Kit's big motor: gold studs on the front edge, rod pointing up
+        s.box(X0,Y0,Z0,X1,Y1,Z1,c); xc,yc=(X0+X1)/2+1.6,(Y0+Y1)/2
+        for yy in (Y0+4,Y1-4): s.cyl((X0+4,yy,Z1),'z',1.7,2.45,GOLD,seg=16)
+        s.cyl((xc,yc,Z1),'z',7.5,12.4,c,seg=44); s.disc((xc,yc,Z1+7.5),'z',1,10.2,"#F2F1EC",.12,44); s.cyl((xc,yc,Z1+7.5),'z',1.0,2.6,"#FFFFFF",seg=20)
+        s.box(xc-2.3,yc-.9,Z1+8.5,xc+2.3,yc+.9,Z1+16,"#4A3428"); s.box(xc-.9,yc-2.3,Z1+8.5,xc+.9,yc+2.3,Z1+16,"#4A3428"); side_text(s,p,"BIG MOTOR",3.6,"#3A1C00")
+    elif k=="coupler":
+        (xc,yc),z0=p["at"],p["z0"]; s.cyl((xc,yc,z0),'z',16,3.7,c,seg=8); s.disc((xc,yc,z0+16),'z',1,2.3,mix(c,"#000000",.5),.12,12)
+    elif k=="pin":
+        (xc,yc),z0=p["at"],p["z0"]
+        s.box(xc-2.3,yc-.9,z0-8,xc+2.3,yc+.9,z0,c); s.box(xc-.9,yc-2.3,z0-8,xc+.9,yc+2.3,z0,c); s.cyl((xc,yc,z0),'z',.9,3.1,c,seg=20); s.cyl((xc,yc,z0+.9),'z',7.3,2.45,c,seg=20)
+    elif k=="fan":                                       # 7 curved blades on a hub, about 49 mm across
+        (xc,yc),z0=p["at"],p["z0"]; s.cyl((xc,yc,z0+.2),'z',7.6,4.1,c,seg=28); s.disc((xc,yc,z0+7.8),'z',1,2.7,"#26282C" if p.get("empty") else "#1558C8",.12,20); zb=z0+3.6; N=12; col=mix(c,"#FFFFFF",.10)
+        for b in range(7):
+            t0=2*math.pi*b/7+p.get("spin",.2); up=[]; dn=[]
+            for i in range(N+1):
+                f=i/N; r=3.6+20.9*f; mid=t0+.62*f**1.7; hw=(1.5+5.1*math.sin(min(1,f*1.18)*math.pi*.62)*(1 if f<.86 else 1-2.6*(f-.86)))/r; tilt=1.7*(.4+.6*f)
+                up.append((xc+r*math.cos(mid+hw),yc+r*math.sin(mid+hw),zb+tilt)); dn.append((xc+r*math.cos(mid-hw),yc+r*math.sin(mid-hw),zb-tilt))
+            for sg in (1,-1):
+                s.fid+=1
+                for i in range(N): s.face([dn[i],dn[i+1],up[i+1],up[i]],col,(0,0,sg),newid=False)
+    elif k=="curve":                                     # curved slope 1x6: tall end with 2 studs at low x, sweeping down to high x
+        N=14; T=[(X0+2*S+(X1-X0-2*S)*i/N,Z1-(Z1-Z0-1.6)*(i/N)**1.8) for i in range(N+1)]; top=[(X0,Z1)]+T
+        s.fid+=1
+        for (a,za),(b,zb) in zip(top,top[1:]): s.face([(a,Y0,za),(b,Y0,zb),(b,Y1,zb),(a,Y1,za)],c,(za-zb,0,b-a),newid=False)
+        s.face([(X0,Y0,Z0),(X0,Y0,Z1),(X0,Y1,Z1),(X0,Y1,Z0)],c,(-1,0,0)); s.face([(X1,Y0,Z0),(X1,Y1,Z0),(X1,Y1,Z0+1.6),(X1,Y0,Z0+1.6)],c,(1,0,0))
+        for yy,sg in ((Y0,-1),(Y1,1)):
+            s.fid+=1
+            for (a,za),(b,zb) in zip(top,top[1:]): s.face([(a,yy,Z0),(b,yy,Z0),(b,yy,zb),(a,yy,za)],c,(0,sg,0),newid=False)
+        for i in (0,1): s.cyl(((x+i+.5)*S,(Y0+Y1)/2,Z1),'z',1.7,2.45,c,seg=16)
     elif k=="band":
         if p.get("icon"): pts=[(16*math.cos(2*math.pi*i/120),16*math.sin(2*math.pi*i/120)+16,math.cos(2*math.pi*i/120),math.sin(2*math.pi*i/120)) for i in range(120)]
         else: pts=band_path()
